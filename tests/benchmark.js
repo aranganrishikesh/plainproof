@@ -1,0 +1,143 @@
+// Plainproof benchmark: original sentences. Each error case is [category, wrong, right].
+// Detected = a correctness suggestion touches the changed span. Fixed = applying it gives "right".
+const FR = require("./load")();
+const ERR = [
+["spelling","I will definately be there.","I will definitely be there."],
+["spelling","We need to seperate the files.","We need to separate the files."],
+["spelling","The goverment announced new rules.","The government announced new rules."],
+["spelling","Please acknowlege receipt of this email.","Please acknowledge receipt of this email."],
+["spelling","It was a great oppurtunity for us.","It was a great opportunity for us."],
+["spelling","She is very knowledgable about history.","She is very knowledgeable about history."],
+["spelling","The meeting is scheduled for wensday.","The meeting is scheduled for Wednesday."],
+["spelling","I beleive this is correct.","I believe this is correct."],
+["spelling","He made a mistake in the calender.","He made a mistake in the calendar."],
+["spelling","The resturant was full.","The restaurant was full."],
+["spelling","This is the begining of the story.","This is the beginning of the story."],
+["spelling","We had a wierd experience.","We had a weird experience."],
+["spelling","The libary closes at six.","The library closes at six."],
+["spelling","I am writting a letter.","I am writing a letter."],
+["spelling","Thier car is outside.","Their car is outside."],
+["spelling","The proccess takes two days.","The process takes two days."],
+["spelling","We recomend the second option.","We recommend the second option."],
+["spelling","It happend last week.","It happened last week."],
+["spelling","The enviroment matters to us.","The environment matters to us."],
+["spelling","Our buisness is growing fast.","Our business is growing fast."],
+["confused","Your going to love this.","You're going to love this."],
+["confused","The dog wagged it's tail.","The dog wagged its tail."],
+["confused","Its raining again.","It's raining again."],
+["confused","They left there bags in the car.","They left their bags in the car."],
+["confused","She is taller then me.","She is taller than me."],
+["confused","I would of called you.","I would have called you."],
+["confused","Don't loose your keys.","Don't lose your keys."],
+["confused","The new policy will effect everyone.","The new policy will affect everyone."],
+["confused","The weather had a big affect on sales.","The weather had a big effect on sales."],
+["confused","I don't know weather to go.","I don't know whether to go."],
+["confused","Who's book is this?","Whose book is this?"],
+["confused","I accept all fruits except apples.","I accept all fruits except apples."],
+["confused","We went to the store to.","We went to the store too."],
+["confused","Please turn of the lights.","Please turn off the lights."],
+["confused","I got a letter form the bank.","I got a letter from the bank."],
+["confused","Its time to go home.","It's time to go home."],
+["confused","I can here the music.","I can hear the music."],
+["confused","They're house is on the left.","Their house is on the left."],
+["confused","We past the test easily.","We passed the test easily."],
+["confused","Can you give me some advise?","Can you give me some advice?"],
+["agreement","She don't like coffee.","She doesn't like coffee."],
+["agreement","They was late again.","They were late again."],
+["agreement","He have two brothers.","He has two brothers."],
+["agreement","The list of items are long.","The list of items is long."],
+["agreement","Everyone have a ticket.","Everyone has a ticket."],
+["agreement","My friends is coming over.","My friends are coming over."],
+["agreement","The manager want a report.","The manager wants a report."],
+["agreement","We was told to wait.","We were told to wait."],
+["agreement","Each of the students have a book.","Each of the students has a book."],
+["agreement","There is three apples on the table.","There are three apples on the table."],
+["agreement","This are my notes.","This is my notes."],
+["agreement","He go to school every day.","He goes to school every day."],
+["agreement","They walks to work.","They walk to work."],
+["agreement","If the printer fail, call IT.","If the printer fails, call IT."],
+["articles","She is a honest person.","She is an honest person."],
+["articles","I ate a apple.","I ate an apple."],
+["articles","It was an useful tool.","It was a useful tool."],
+["articles","He waited for an hour.","He waited for an hour."],
+["articles","We need a umbrella.","We need an umbrella."],
+["punct","Hello , how are you?","Hello, how are you?"],
+["punct","I like tea,coffee and juice.","I like tea, coffee and juice."],
+["punct","Wait!!! Stop.","Wait! Stop."],
+["punct","However we decided to stay.","However, we decided to stay."],
+["punct","The test failed, therefore we fixed it.","The test failed; therefore, we fixed it."],
+["punct","We met at  noon.","We met at noon."],
+["punct","It ended.Then we left.","It ended. Then we left."],
+["caps","i think so.","I think so."],
+["caps","we left early. then it rained.","We left early. Then it rained."],
+["caps","Yesterday i saw her.","Yesterday I saw her."],
+["repeat","This is is wrong.","This is wrong."],
+["repeat","We went to the the park.","We went to the park."],
+["negative","I don't need no help.","I don't need any help."],
+["negative","Nobody didn't see it.","Nobody saw it."],
+["comparative","This is more easier.","This is easier."],
+["comparative","She is the most smartest.","She is the smartest."],
+["plural","I bought three apple.","I bought three apples."],
+["plural","These document are ready.","These documents are ready."],
+["plural","Many student passed.","Many students passed."],
+["fragment","I stayed home. Because I was sick.","I stayed home because I was sick."],
+["idiom","For all intensive purposes it works.","For all intents and purposes it works."],
+["idiom","It gives me piece of mind.","It gives me peace of mind."],
+["idiom","Irregardless, we continue.","Regardless, we continue."],
+["contraction","I dont know.","I don't know."],
+["contraction","She doesnt care.","She doesn't care."],
+["contraction","We cant stay.","We can't stay."],
+["tense","Yesterday I go to the shop.","Yesterday I went to the shop."],
+["tense","I have went there before.","I have gone there before."],
+["prep","I am good in math.","I am good at math."],
+["prep","She is married with a doctor.","She is married to a doctor."],
+["missing","She going to the store.","She is going to the store."],
+];
+const CLEAN = [
+"Thank you for your quick reply.","The quarterly report is attached for your review.","We expect the shipment to arrive on Monday.",
+"Could you confirm the meeting time?","I have already sent the invoice to accounting.","Our team will finish the draft by Friday.",
+"Their proposal was clearer than ours.","There are two options on the table.","It's been a long week, but we made it.",
+"The company increased its revenue last year.","You're welcome to join us for lunch.","Your feedback helped us a lot.",
+"If you have any questions, let me know.","She has worked here since 2019.","The data shows a clear upward trend.",
+"Each of the managers has a parking space.","Neither of the plans is perfect.","Everyone on the team agreed.",
+"He doesn't like long meetings.","They were surprised by the results.","I would have called if I had known.",
+"The children played in the garden.","A university student won the award.","It took an hour to finish.",
+"We visited Paris and Lisbon in May.","Priya and Okonkwo joined the project in March.","Visit https://example.com/docs for details.",
+"Email me at jordan.lee@example.org.","The API returns JSON by default.","Version 2.4 fixes three bugs.",
+"Because it rained, the game was postponed.","Although she was tired, she kept going.","When you arrive, call me.",
+"The plan, however, needs more work.","We tested it; therefore, we trust it.","Let the client reply first.",
+"I insist that he attend the meeting.","The help desk opens at nine.","All the information is in the folder.",
+"All the time we spent was worth it.","Many people attended the event.","These kinds of mistakes are common.",
+"The more you practice, the better you get.","Whose turn is it?","Who's coming to dinner?",
+"Then we went home.","She is smarter than her brother.","I accept your offer.",
+"Everyone except Sam left early.","Whether we win or lose, we learn.","The weather was perfect.",
+"Lose the attitude.","The knot came loose.","That decision will affect our budget.","The effect was immediate.",
+"I'm going to the store, too.","Turn off the lights before you leave.","He took off his coat.",
+"The letter came from the bank.","Fill in the form below.","I can hear you clearly.",
+"Come over here.","We passed the exam.","In the past, we did it differently.","Can you advise me?",
+"Good advice is rare.","Nobody knows the answer.","I never said that.","Nothing is impossible.",
+"She ran faster than anyone.","This is the easiest way.","Three days passed quickly.","The two-day workshop starts tomorrow.",
+"The results were reviewed by an independent panel.","We will decide next week.","My mother-in-law is visiting.",
+"The CEO and the CFO met with the board.","Dr. Smith will see you now.","The U.S. office is closed today.",
+"I read the book last night.","Let's meet at 3 p.m. tomorrow.","The cats sleep all day.","The cat sleeps all day.",
+];
+const rx = { ERR, CLEAN };
+function span(a, b) { let i = 0; while (i < a.length && a[i] === b[i]) i++; let j = 0; while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++; return [i, a.length - j]; }
+const byCat = {}; let det = 0, fix = 0, total = 0; const misses = [];
+for (const [cat, bad, good] of ERR) {
+  if (bad === good) continue;
+  total++; byCat[cat] = byCat[cat] || { n: 0, d: 0, f: 0 }; byCat[cat].n++;
+  const [s, e] = span(bad, good);
+  const list = FR.checker.check(bad).suggestions.filter(x => x.cat === "correctness" || x.cat === "delivery" || x.cat === "clarity");
+  const hits = list.filter(x => x.start <= Math.max(s, e) && (x.end >= s || x.start === x.end && x.start >= s - 1) && x.start <= e + 1 && x.end >= s - 1);
+  const ok = hits.some(h => h.repl.length && FR.checker.apply(bad, h, 0) === good) || FR.rewrite.run("improve", bad) === good;
+  if (hits.length) { det++; byCat[cat].d++; }
+  if (ok) { fix++; byCat[cat].f++; } else misses.push(cat + ": " + bad + (hits.length ? "  [flagged as: " + hits.map(h => h.repl[0]).join("/") + "]" : "  [not flagged]"));
+}
+let fa = 0; const fas = [];
+for (const c of CLEAN) { const l = FR.checker.check(c).suggestions.filter(x => x.cat === "correctness"); if (l.length) { fa++; fas.push(c + "  -> " + l.map(x => x.text + "=>" + x.repl[0]).join(", ")); } }
+console.log("model:", FR.model.ready() ? "on" : "off");
+for (const c in byCat) console.log(c.padEnd(12), `${byCat[c].f}/${byCat[c].n} fixed`);
+console.log(`ERRORS: detected ${det}/${total} (${Math.round(100 * det / total)}%), fixed correctly ${fix}/${total} (${Math.round(100 * fix / total)}%)`);
+console.log(`CLEAN: ${CLEAN.length - fa}/${CLEAN.length} with no correctness flag (false alarm rate ${(100 * fa / CLEAN.length).toFixed(1)}%)`);
+if (process.argv[2] === "-v") { console.log("\nMISSED/WRONG:\n" + misses.join("\n")); console.log("\nFALSE ALARMS:\n" + fas.join("\n")); }

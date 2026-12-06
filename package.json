@@ -1,0 +1,24 @@
+{
+  "name": "plainproof",
+  "version": "0.3.0",
+  "description": "Offline grammar and style checker for Windows with its own rules and language model.",
+  "license": "MIT",
+  "author": "Arangan Rishikesh Thiruppathi (https://github.com/aranganrishikesh)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aranganrishikesh/plainproof.git"
+  },
+  "homepage": "https://github.com/aranganrishikesh/plainproof",
+  "bugs": {
+    "url": "https://github.com/aranganrishikesh/plainproof/issues"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node tests/run.js",
+    "eval": "node tests/eval_model.js",
+    "train": "python3 tools/train_v2.py",
+    "calibrate": "node tools/calibrate.js",
+    "build:dictionary": "python3 tools/build_dictionary.py /usr/share/hunspell/en_US app/js/data/words.js",
+    "build:icon": "python3 tools/make_icon.py"
+  }
+}

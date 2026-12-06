@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainproof</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <span id="logo"></span>
+    <button id="nav-home" data-tip="Documents" aria-label="Documents"></button>
+    <button id="nav-quick" data-tip="Quick check" aria-label="Quick check"></button>
+    <div class="spacer"></div>
+    <button id="nav-theme" data-tip="Light / dark" aria-label="Toggle theme"></button>
+    <button id="nav-settings" data-tip="Settings" aria-label="Settings"></button>
+  </nav>
+  <main>
+    <section class="view" id="view-home" aria-label="Documents"></section>
+    <section class="view" id="view-editor" aria-label="Editor"></section>
+    <section class="view" id="view-quick" aria-label="Quick check"></section>
+  </main>
+</div>
+<div class="scrim" id="scrim"><div class="dialog" role="dialog" aria-modal="true" id="dialog"></div></div>
+<div class="popover" id="popover" role="dialog"></div>
+<div class="sel-bubble" id="bubble"><button class="btn primary sm" id="bubble-btn"></button></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<input type="file" id="file-in" accept=".docx,.txt,.md,.markdown,.html,.htm" hidden multiple>
+<script src="js/data/words.js"></script>
+<script src="js/data/lexicon.js"></script>
+<script src="js/data/charmodel.js"></script>
+<script src="js/data/calib.js"></script>
+<script src="js/engine/model.js"></script>
+<script src="js/engine/gibberish.js"></script>
+<script src="js/engine/spell.js"></script>
+<script src="js/engine/rules.js"></script>
+<script src="js/engine/checker.js"></script>
+<script src="js/engine/stats.js"></script>
+<script src="js/engine/tone.js"></script>
+<script src="js/engine/rewrite.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/files.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

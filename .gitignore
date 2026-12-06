@@ -1,0 +1,24 @@
+# Training data: large and not ours to redistribute. See README "Train the model".
+corpus/
+# Trainer scratch space if you point WORK inside the repo
+frcache/
+
+# Research notes about other products: kept local, not published
+replica/recon.md
+replica/features.csv
+replica/build-log.md
+replica/clone-screens/
+
+# Old Frammarly-era files (0.2.0 and earlier); safe to delete
+Frammarly.cmd
+app/frammarly.ico
+
+# Build output, OS and editor files
+dist/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

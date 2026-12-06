@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest a check, rewrite or feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Plainproof to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter to you?
+      description: The kind of writing you do helps decide what to build first.

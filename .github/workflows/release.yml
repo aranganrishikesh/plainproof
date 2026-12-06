@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the tag matches package.json
+        run: |
+          v=$(node -p "require('./package.json').version")
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match package.json $v"; exit 1; }
+      - name: Test
+        run: node tests/run.js
+      - name: Package
+        run: |
+          mkdir -p dist/Plainproof
+          cp -r app Plainproof.cmd launch.ps1 Install-Shortcuts.ps1 README.md LICENSE THIRD_PARTY.md CHANGELOG.md dist/Plainproof/
+          (cd dist && zip -qr plainproof-windows.zip Plainproof && sha256sum plainproof-windows.zip > SHA256SUMS.txt)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk "/^## \[${GITHUB_REF_NAME#v}\]/{f=1;next} /^## \[/{f=0} f" CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" dist/plainproof-windows.zip dist/SHA256SUMS.txt \
+            --title "Plainproof $GITHUB_REF_NAME" --notes "$notes"

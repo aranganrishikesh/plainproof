@@ -1,0 +1,36 @@
+name: Wrong or missed suggestion
+description: Plainproof flagged correct text, suggested a bad fix, or missed a mistake
+labels: [accuracy]
+body:
+  - type: textarea
+    id: sentence
+    attributes:
+      label: The sentence
+      description: Paste the sentence (or a short paragraph). Remove anything private first.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - It flagged correct text (false alarm)
+        - It suggested the wrong fix
+        - It missed a mistake
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen?
+      placeholder: e.g. "were" is correct here because the subject is "the results"
+  - type: dropdown
+    id: dialect
+    attributes:
+      label: English variety (Settings → Language)
+      options: [US, UK, Canadian, Australian, Indian, Not sure]
+  - type: input
+    id: version
+    attributes:
+      label: Plainproof version
+      placeholder: 0.3.0 (Settings → About)
